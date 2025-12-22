@@ -8,6 +8,8 @@ public class PlayerMovementController : MonoBehaviour
     [Header("Jump Parameters")]
     [SerializeField] private float _jumpDuration = 1f;
     [SerializeField] private float _jumpHeight = 2f;
+    [SerializeField] private AnimationCurve _jumpCurve;
+    [SerializeField] private AnimationCurve _fallCurve;
 
     // Appelé 16x par seconde
     private void Update()
@@ -36,8 +38,8 @@ public class PlayerMovementController : MonoBehaviour
 
             float normalizedTime = Mathf.Clamp01(jumpTimer / halfJumpDuration);
 
-            float targetHeight = Mathf.Lerp(0, _jumpHeight, normalizedTime); 
-
+            //float targetHeight = Mathf.Lerp(0, _jumpHeight, normalizedTime); 
+            var targetHeight = _jumpCurve.Evaluate(normalizedTime)* _jumpHeight;
             var targetPosition = new Vector3(transform.position.x, targetHeight, transform.position.z);
 
             transform.position = targetPosition;
@@ -53,7 +55,9 @@ public class PlayerMovementController : MonoBehaviour
             jumpTimer += Time.deltaTime;
             var normalizedTime = Mathf.Clamp01(jumpTimer / halfJumpDuration);
 
-            float targetHeight = Mathf.Lerp(_jumpHeight, 0, normalizedTime);
+            var targetHeight = _fallCurve.Evaluate(normalizedTime) * _jumpHeight;
+
+            //float targetHeight = Mathf.Lerp(_jumpHeight, 0, normalizedTime);
 
             var targetPosition = new Vector3(transform.position.x, targetHeight, transform.position.z);
             
