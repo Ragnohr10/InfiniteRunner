@@ -11,6 +11,13 @@ public class PlayerMovementController : MonoBehaviour
     [SerializeField] private AnimationCurve _jumpCurve;
     [SerializeField] private AnimationCurve _fallCurve;
 
+
+    [Header("Components")]
+    [SerializeField] private Animator _animator;
+
+    private const string JUMP_PARAMETER = "isJumping";
+    private const string GROUNDED_PARAMETER = "Grounded";
+
     // Appelé 16x par seconde
     private void Update()
     {
@@ -28,6 +35,7 @@ public class PlayerMovementController : MonoBehaviour
     }
     private IEnumerator JumpCoroutine()
     {
+        _animator.SetBool(JUMP_PARAMETER , true);
         var halfJumpDuration = _jumpDuration / 2f;
         var jumpTimer = 0f;
 
@@ -47,6 +55,8 @@ public class PlayerMovementController : MonoBehaviour
             // Wait for the next frame.
             yield return null;
         }
+        _animator.SetBool(JUMP_PARAMETER, false);
+
         // Fall logic
         jumpTimer = 0f;
 
@@ -66,7 +76,6 @@ public class PlayerMovementController : MonoBehaviour
             yield return null;
 
         }
+        _animator.SetTrigger(GROUNDED_PARAMETER);
     }
-
-
 }
