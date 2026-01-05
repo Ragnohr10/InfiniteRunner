@@ -330,6 +330,7 @@ MonoBehaviour:
   _translationSpeed: 5
   _activeChunksCount: 8
   _behindChunksCount: 1
+  _preventSameChunkGenetation: 1
   _chunkPrefabs:
   - {fileID: 3597736248293486788, guid: 36f409a6eaf33bb4e930a3d6680b88b1, type: 3}
   - {fileID: 3597736248293486788, guid: 401c973c551b75e4e8d9e8bba9355faf, type: 3}

@@ -21,8 +21,9 @@ public class PlayerMovementController : MonoBehaviour
     [Header("Debug")]
     [SerializeField] private bool _isJumping;
     [SerializeField] private bool _isSliding;
-
     [SerializeField] private int _currentLaneIndex = 1;
+
+    private Coroutine _slideCoroutine;
 
     private const string JUMP_PARAMETER = "isJumping";
     private const string GROUNDED_PARAMETER = "Grounded";
@@ -38,7 +39,7 @@ public class PlayerMovementController : MonoBehaviour
         {
             if (_isSliding)
             {
-                return;
+                StopCoroutine(_slideCoroutine);
             }
 
             if (_currentLaneIndex == 0)
@@ -46,13 +47,13 @@ public class PlayerMovementController : MonoBehaviour
                 return;
             }
             _currentLaneIndex--;
-            StartCoroutine(SlideCoroutine(_slideTargets[_currentLaneIndex]));
+            _slideCoroutine = StartCoroutine(SlideCoroutine(_slideTargets[_currentLaneIndex]));
         }
         if (Input.GetKeyDown(KeyCode.D))
         {
             if (_isSliding)
             {
-                return;
+                StopCoroutine(_slideCoroutine);
             }
 
             if (_currentLaneIndex == _slideTargets.Length -1)
@@ -60,7 +61,7 @@ public class PlayerMovementController : MonoBehaviour
                 return;
             }
             _currentLaneIndex++;
-            StartCoroutine(SlideCoroutine(_slideTargets[_currentLaneIndex]));
+            _slideCoroutine = StartCoroutine(SlideCoroutine(_slideTargets[_currentLaneIndex]));
         }
     }
     /// <summary>
