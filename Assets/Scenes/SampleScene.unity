@@ -327,7 +327,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 131e97cd8790e35469c15f8d0f74d628, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleGenerator
-  _translationSpeed: 5
+  _translationSpeed: 10
   _activeChunksCount: 8
   _behindChunksCount: 1
   _preventSameChunkGenetation: 1
@@ -336,6 +336,7 @@ MonoBehaviour:
   - {fileID: 3597736248293486788, guid: 401c973c551b75e4e8d9e8bba9355faf, type: 3}
   - {fileID: 3597736248293486788, guid: b5dd9d04af3dba1428ece7f08b531011, type: 3}
   - {fileID: 3597736248293486788, guid: 41c220126558f654d9e097ba152c66f8, type: 3}
+  - {fileID: 3597736248293486788, guid: 4c0227cdc170d584e83c34ad367b4127, type: 3}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -640,6 +641,20 @@ MonoBehaviour:
   _isJumping: 0
   _isSliding: 0
   _currentLaneIndex: 1
+--- !u!114 &1137389689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1137389684}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89bc1a2a8d155344c963aa604caa8e92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCollisionController
+  _sphereCenter: {x: 0, y: 0.32, z: 0}
+  _sphereRadius: 0.35
 --- !u!1 &1461211182
 GameObject:
   m_ObjectHideFlags: 0
@@ -848,6 +863,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7640275228760790115, guid: b322c41011b3d23489fec34f8fe4f499, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1137389686}
+    - targetCorrespondingSourceObject: {fileID: 7640275228760790115, guid: b322c41011b3d23489fec34f8fe4f499, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1137389689}
     - targetCorrespondingSourceObject: {fileID: 7858406999315298698, guid: b322c41011b3d23489fec34f8fe4f499, type: 3}
       insertIndex: -1
       addedObject: {fileID: 306055596}
