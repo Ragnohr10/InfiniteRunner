@@ -15,8 +15,14 @@ public class PlayerMovementController : MonoBehaviour
     [SerializeField] private float _slideDuration = 0.5f;
     [SerializeField] private Transform[] _slideTargets;
 
+    [Header("Slide Down Parameters")]
+    [SerializeField] private float _slideDownDuration = 0.6f;
+    [SerializeField] private bool _isSlidingDown;
+
     [Header("Components")]
     [SerializeField] private Animator _animator;
+    [SerializeField] private PlayerCollisionController _collisionController;
+
 
     [Header("Debug")]
     [SerializeField] private bool _isJumping;
@@ -27,6 +33,7 @@ public class PlayerMovementController : MonoBehaviour
 
     private const string JUMP_PARAMETER = "isJumping";
     private const string GROUNDED_PARAMETER = "Grounded";
+    private const string SLIDE_DOWN_PARAMETER = "isSlidingDown";
 
     // Appelé 16x par seconde
     private void Update()
@@ -62,6 +69,15 @@ public class PlayerMovementController : MonoBehaviour
             }
             _currentLaneIndex++;
             _slideCoroutine = StartCoroutine(SlideCoroutine(_slideTargets[_currentLaneIndex]));
+        }
+
+        if(Input.GetKeyDown(KeyCode.S))
+        {
+            if (_isSlidingDown || _isJumping)
+            {
+                return;
+            }
+            StartCoroutine(SlideDownCoroutine());
         }
     }
     /// <summary>
@@ -139,5 +155,22 @@ public class PlayerMovementController : MonoBehaviour
             yield return null;
         }
         _isSliding = false;
+    }
+
+    private IEnumerator SlideDownCoroutine()
+    {
+        var slideTimer = 0f;
+
+        _isSlidingDown = true;
+        _animator.SetBool(SLIDE_DOWN_PARAMETER, true);
+        _collisionController.ShrinkCollider(true);
+        while (slideTimer < _slideDownDuration)
+        {
+            slideTimer += Time.deltaTime;
+            yield return null;
+        }
+        _animator.SetBool(SLIDE_DOWN_PARAMETER, false);
+        _isSlidingDown = false;
+        _collisionController.ShrinkCollider(false);
     }
 }

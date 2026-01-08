@@ -637,7 +637,10 @@ MonoBehaviour:
   - {fileID: 1493995785}
   - {fileID: 1806735338}
   - {fileID: 1461211183}
+  _slideDownDuration: 0.6
+  _isSlidingDown: 0
   _animator: {fileID: 306055596}
+  _collisionController: {fileID: 1137389689}
   _isJumping: 0
   _isSliding: 0
   _currentLaneIndex: 1
@@ -653,6 +656,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89bc1a2a8d155344c963aa604caa8e92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCollisionController
+  _sphereStandCenter: {x: 0, y: 0, z: 0}
+  _sphereStandRadius: 0
+  _sphereShrinkCenter: {x: 0, y: 0.25, z: 0}
+  _sphereShrinkRadius: 0.25
+  _isHit: 0
   _sphereCenter: {x: 0, y: 0.32, z: 0}
   _sphereRadius: 0.35
 --- !u!1 &1461211182
