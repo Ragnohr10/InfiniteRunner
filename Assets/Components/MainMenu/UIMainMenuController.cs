@@ -3,17 +3,16 @@ using Component.SceneLoader;
 
 public class UIMainMenuController : MonoBehaviour
 {
-    private void Start()
-    {
-
-        var save = new SaveData();
-        save.PlayerName = "Player";
-
-        SaveService.Save(save);
-
-    }
     public void PlayGame()
     {
+        if(!SaveService.TryLoad(out SaveData saveData))
+        {
+            saveData = new SaveData();
+        }
+
+        saveData.RunCount ++;
+        SaveService.Save(saveData);
+
         // Load Scene
         SceneLoaderService.LoadLevel();
     }
@@ -25,6 +24,6 @@ public class UIMainMenuController : MonoBehaviour
 #else
         Application.Quit();
 #endif
-
     }
 }
+

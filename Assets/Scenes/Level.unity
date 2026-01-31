@@ -327,7 +327,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 131e97cd8790e35469c15f8d0f74d628, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleGenerator
-  _translationSpeed: 10
+  _translationSpeed: 15
   _activeChunksCount: 8
   _behindChunksCount: 1
   _preventSameChunkGenetation: 1
