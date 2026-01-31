@@ -1,3 +1,4 @@
+using Components.Data;
 using Components.SODataBase;
 using System;
 using System.Collections.Generic;
@@ -31,7 +32,7 @@ public class ObstacleGenerator : MonoBehaviour
         {
             levelIndex = saveData.LevelIndex;
         }
-        var parameters = ScriptableObjectDataBase.GetByName("Level" + levelIndex);
+        var parameters = ScriptableObjectDataBase.Get<SOLevelParameters>("Level" + levelIndex);
         _translationSpeed = parameters.Speed;
 
         AddBaseChunks();
