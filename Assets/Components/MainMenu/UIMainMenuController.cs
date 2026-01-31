@@ -3,7 +3,10 @@ using Component.SceneLoader;
 
 public class UIMainMenuController : MonoBehaviour
 {
-    public void PlayGame()
+
+
+
+    public void PlayGame(int levelIndex)
     {
         if(!SaveService.TryLoad(out SaveData saveData))
         {
@@ -11,6 +14,7 @@ public class UIMainMenuController : MonoBehaviour
         }
 
         saveData.RunCount ++;
+        saveData.LevelIndex = levelIndex;
         SaveService.Save(saveData);
 
         // Load Scene

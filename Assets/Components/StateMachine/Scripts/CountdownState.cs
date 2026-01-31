@@ -1,3 +1,4 @@
+using Components.Data;
 using UnityEngine;
 
 namespace Components.StateMachine
@@ -6,7 +7,7 @@ namespace Components.StateMachine
     {
         private float _countdownTimer;
 
-        public CountdownState(StateMachine stateMachine) : base(stateMachine)
+        public CountdownState(StateMachine stateMachine, SOLevelParameters levelParameters) : base(stateMachine, levelParameters)
         {
         }
 
@@ -26,7 +27,7 @@ namespace Components.StateMachine
                 return;
             }
 
-            StateMachine.ChangeState(new GameState(StateMachine));
+            StateMachine.ChangeState(new GameState(StateMachine, LevelParameters));
 
         }
 

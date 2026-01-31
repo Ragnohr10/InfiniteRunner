@@ -1398,6 +1398,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c58453297a111074385bc15690492985, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UILifeController
+  _levelParameters: {fileID: 11400000, guid: 90d321f6567beb140b01b57e88422aba, type: 2}
   _lifeText: {fileID: 663316493}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

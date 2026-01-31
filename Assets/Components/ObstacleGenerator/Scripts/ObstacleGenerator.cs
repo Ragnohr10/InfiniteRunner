@@ -1,3 +1,4 @@
+using Components.SODataBase;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -25,6 +26,14 @@ public class ObstacleGenerator : MonoBehaviour
     private bool _enabled;
     private void Start()
     {
+        int levelIndex = 1;
+        if (SaveService.TryLoad(out SaveData saveData))
+        {
+            levelIndex = saveData.LevelIndex;
+        }
+        var parameters = ScriptableObjectDataBase.GetByName("Level" + levelIndex);
+        _translationSpeed = parameters.Speed;
+
         AddBaseChunks();
         GameEventService.OnGameState += HandleGameState;
     }

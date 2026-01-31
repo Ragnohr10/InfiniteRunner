@@ -148,6 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e4d3fd203289db4cb8233eafd6c52c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Components.StateMachine.StateMachineController
+  _levelParameters: {fileID: 11400000, guid: 90d321f6567beb140b01b57e88422aba, type: 2}
 --- !u!4 &186225322
 Transform:
   m_ObjectHideFlags: 0
