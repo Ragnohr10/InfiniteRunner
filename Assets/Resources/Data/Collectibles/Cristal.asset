@@ -10,7 +10,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4fc646e067258a74ebd48bca2937f0df, type: 3}
-  m_Name: WhiteCristal
+  m_Name: Cristal
   m_EditorClassIdentifier: Assembly-CSharp::Components.Data.CristalTemplate
-  _cristalPrefab: {fileID: 2779342703310457933, guid: eb989c098616cca44852c12bf85151e8, type: 3}
-  _cristalColorMaterial: {fileID: 2100000, guid: c3ea1502dacb44247b1d7683bac8c0e4, type: 2}
+  _collectiblePrefab: {fileID: 2779342703310457933, guid: eb989c098616cca44852c12bf85151e8, type: 3}

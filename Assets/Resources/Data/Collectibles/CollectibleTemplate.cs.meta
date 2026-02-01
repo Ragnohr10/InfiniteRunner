@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: 4fc646e067258a74ebd48bca2937f0df
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - _cristalPrefab: {fileID: 2779342703310457933, guid: eb989c098616cca44852c12bf85151e8, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -14,3 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Components.Data.SOLevelParameters
   _playerLife: 3
   _speed: 5
+  _cristalPickedToLevelUp: 3
+  _cristalMaterials:
+  - {fileID: 2100000, guid: c3ea1502dacb44247b1d7683bac8c0e4, type: 2}
+  _chunkMaterials:
+  - {fileID: 2100000, guid: 943a9e906f9ca764d9e2c571b56fd787, type: 2}
+  _cristalTemplate: {fileID: 11400000, guid: 55f24386d6eede54fa5bb3a778e7e450, type: 2}
+  _cristalSpawnChance: 35
+  _heartTemplate: {fileID: 11400000, guid: c4e72c7f47037814eb2009d93227790c, type: 2}
+  _heartSpawnChance: 5
+  _speedIncreaseInterval: 0
+  _speedIncreaseAmount: 0

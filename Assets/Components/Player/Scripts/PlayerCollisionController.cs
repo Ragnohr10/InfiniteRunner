@@ -28,8 +28,20 @@ public class PlayerCollisionController : MonoBehaviour
 
         if (hitCount > 0 && !_isHit)
         {
-            Debug.Log("Player took damages");
-            GameEventService.OnCollision?.Invoke();
+            if (_hitResults[0].transform.CompareTag("Cristal"))
+            {
+                GameEventService.OnCristalPicked?.Invoke();
+                Destroy(_hitResults[0].gameObject);
+            }
+            else if (_hitResults[0].transform.CompareTag("Heart"))
+            {
+                GameEventService.OnHeartPicked?.Invoke();
+                Destroy(_hitResults[0].gameObject);
+            }
+            else
+            {
+                GameEventService.OnCollision?.Invoke();
+            }
             _isHit = true;
         }
         // Reset the hit flag when no collision is detected.

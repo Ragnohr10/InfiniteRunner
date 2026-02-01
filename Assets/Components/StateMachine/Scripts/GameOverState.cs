@@ -4,13 +4,34 @@ namespace Components.StateMachine
 {
     public class GameOverState : State
     {
-        public GameOverState(StateMachine stateMachine, SOLevelParameters levelParameters) : base(stateMachine, levelParameters)
+        private readonly float _finalScore;
+        private readonly int _cristalCollected;
+        public GameOverState(StateMachine stateMachine, SOLevelParameters levelParameters, float finalScore, int cristals) : base(stateMachine, levelParameters)
         {
+            _finalScore = finalScore;
+            _cristalCollected = cristals;
+        }
+        private void SaveScoreResults()
+        {
+            if (!SaveService.TryLoad(out SaveData saveData))
+            {
+                saveData = new SaveData();
+            }
+            bool isNewRecord = _finalScore > saveData.BestTimeSurvived;
 
+            if(isNewRecord)
+            {
+                saveData.BestTimeSurvived = _finalScore;
+            }
+            saveData.CristalPicked = _cristalCollected;
+
+            SaveService.Save(saveData);
         }
         public override void Enter()
         {
             GameEventService.OnGameOverState?.Invoke(true);
+            SaveScoreResults();
+
         }
 
         public override void Update()

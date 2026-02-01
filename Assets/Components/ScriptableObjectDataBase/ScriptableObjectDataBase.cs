@@ -17,7 +17,7 @@ namespace Components.SODataBase
 
             SO_DATABASE.Clear();
             Register<SOLevelParameters>();
-            Register<CristalTemplate>();
+            Register<CollectibleTemplate>();
         }
 
         private static void Register<T>() where T : Object
@@ -54,7 +54,7 @@ namespace Components.SODataBase
                 }
             }
 
-            Debug.LogError("Unable to find a scriptable object with name:" + name + "of type" + type);
+            //Debug.LogError("Unable to find a scriptable object with name:" + name + "of type" + type);
             return null;
         }
     }

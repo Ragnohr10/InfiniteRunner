@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 1863835266385310778}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.15, z: 5}
+  m_LocalPosition: {x: 0, y: 1.1, z: 5}
   m_LocalScale: {x: 10, y: 1, z: 0.32738}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -143,6 +143,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5799975179500886346}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4099339611746261830
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4034874681171980528}
+  m_Layer: 0
+  m_Name: CollectibleHolder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4034874681171980528
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4099339611746261830}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 2, y: 0.5, z: 3.62}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5799975179500886346}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4361379139649009408
 GameObject:
   m_ObjectHideFlags: 0
@@ -169,13 +200,14 @@ Transform:
   m_GameObject: {fileID: 4361379139649009408}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.27, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7356016357089415089}
   - {fileID: 4771629275584577709}
   - {fileID: 4733382367751124898}
+  - {fileID: 4034874681171980528}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3597736248293486788
@@ -191,6 +223,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChunkController
   _endAnchor: {fileID: 4733382367751124898}
+  _spawnPoint: {fileID: 4034874681171980528}
+  _obstacle: {fileID: 4771629275584577709}
+  _spawnChance: 99
+  _chunkMeshRenderer: {fileID: 2842077925450431803}
+  _cristalMeshRenderer: {fileID: 171295191083817512, guid: eb989c098616cca44852c12bf85151e8, type: 3}
 --- !u!1 &6836748055366345085
 GameObject:
   m_ObjectHideFlags: 0

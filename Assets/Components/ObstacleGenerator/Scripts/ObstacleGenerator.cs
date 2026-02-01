@@ -1,6 +1,5 @@
 using Components.Data;
 using Components.SODataBase;
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -14,7 +13,7 @@ public class ObstacleGenerator : MonoBehaviour
     [SerializeField, Tooltip("Translation in m/s")] private float _translationSpeed = 1f;
     [SerializeField] private int _activeChunksCount = 5;
     [SerializeField] private int _behindChunksCount = 2;
-    [SerializeField] private bool _preventSameChunkGenetation = true;
+    [SerializeField] private bool _preventSameChunkGeneration = true;
 
 
     [Header("Prefabs")]
@@ -32,22 +31,36 @@ public class ObstacleGenerator : MonoBehaviour
         {
             levelIndex = saveData.LevelIndex;
         }
+
         var parameters = ScriptableObjectDataBase.Get<SOLevelParameters>("Level" + levelIndex);
         _translationSpeed = parameters.Speed;
 
         AddBaseChunks();
         GameEventService.OnGameState += HandleGameState;
+        GameEventService.OnLevelParametersUpdated += HandleLevelParametersUpdated;
+        GameEventService.OnSpeedUpdated += HandleSpeedUpdated;
     }
-
-
 
     private void OnDestroy()
     {
         GameEventService.OnGameState -= HandleGameState;
+        GameEventService.OnLevelParametersUpdated -= HandleLevelParametersUpdated;
+        GameEventService.OnSpeedUpdated -= HandleSpeedUpdated;
     }
     private void HandleGameState(bool enterState)
     {
         _enabled = enterState;
+    }
+
+    private void HandleLevelParametersUpdated(SOLevelParameters newParameters)
+    {
+        _translationSpeed = newParameters.Speed;
+        Debug.Log("Vitesse mise à jour: " + _translationSpeed);
+    }
+
+    private void HandleSpeedUpdated(float newSpeed)
+    {
+        _translationSpeed = newSpeed;
     }
 
     private void AddBaseChunks()
@@ -69,7 +82,7 @@ public class ObstacleGenerator : MonoBehaviour
         // avoid generating the same chunk twice in a row.
         var newChunkIndex = Random.Range(0, _chunkPrefabs.Length);
 
-        if(_preventSameChunkGenetation)
+        if(_preventSameChunkGeneration)
         {
             for (int i = 0; i < 10; i++)
             {

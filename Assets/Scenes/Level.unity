@@ -148,7 +148,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e4d3fd203289db4cb8233eafd6c52c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Components.StateMachine.StateMachineController
-  _levelParameters: {fileID: 11400000, guid: 90d321f6567beb140b01b57e88422aba, type: 2}
 --- !u!4 &186225322
 Transform:
   m_ObjectHideFlags: 0
@@ -382,6 +381,7 @@ MonoBehaviour:
   - {fileID: 3597736248293486788, guid: b5dd9d04af3dba1428ece7f08b531011, type: 3}
   - {fileID: 3597736248293486788, guid: 41c220126558f654d9e097ba152c66f8, type: 3}
   - {fileID: 3597736248293486788, guid: 4c0227cdc170d584e83c34ad367b4127, type: 3}
+  - {fileID: 3597736248293486788, guid: afa99c2e66e2f9b41a634f7e1b39a400, type: 3}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -701,8 +701,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89bc1a2a8d155344c963aa604caa8e92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCollisionController
-  _sphereStandCenter: {x: 0, y: 0, z: 0}
-  _sphereStandRadius: 0
+  _sphereStandCenter: {x: 0, y: 0.4, z: 0}
+  _sphereStandRadius: 0.35
   _sphereShrinkCenter: {x: 0, y: 0.25, z: 0}
   _sphereShrinkRadius: 0.25
   _isHit: 0

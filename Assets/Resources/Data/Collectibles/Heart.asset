@@ -10,7 +10,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4fc646e067258a74ebd48bca2937f0df, type: 3}
-  m_Name: RedCristal
-  m_EditorClassIdentifier: Assembly-CSharp::Components.Data.CristalTemplate
-  _cristalPrefab: {fileID: 2779342703310457933, guid: eb989c098616cca44852c12bf85151e8, type: 3}
-  _cristalColorMaterial: {fileID: 2100000, guid: a538fc6b135cabf499a51add4331ce63, type: 2}
+  m_Name: Heart
+  m_EditorClassIdentifier: Assembly-CSharp::Components.Data.CollectibleTemplate
+  _collectiblePrefab: {fileID: 2779342703310457933, guid: 510d7249cc8280c4d916384ef64bd3ab, type: 3}
