@@ -13,6 +13,8 @@ namespace Components.Data
         [SerializeField] private List<Material> _cristalMaterials;
         [SerializeField] private List<Material> _chunkMaterials;
 
+        [SerializeField] private List<GameObject> _chunkPrefabs;
+
         [SerializeField] private CollectibleTemplate _cristalTemplate;
         [SerializeField, Range(0, 99)] private int _cristalSpawnChance;
 
@@ -36,6 +38,8 @@ namespace Components.Data
         public int HeartSpawnChance => _heartSpawnChance;
         public Material GetRandomCristalMaterial() => _cristalMaterials[Random.Range(0, _cristalMaterials.Count)];
         public Material GetRandomChunkMaterial() => _chunkMaterials[Random.Range(0, _chunkMaterials.Count)];
+
+        public List<GameObject> ChunkPrefabs => _chunkPrefabs;
     }
 }
 

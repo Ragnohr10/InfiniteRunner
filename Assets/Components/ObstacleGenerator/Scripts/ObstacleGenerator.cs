@@ -17,13 +17,15 @@ public class ObstacleGenerator : MonoBehaviour
 
 
     [Header("Prefabs")]
-    [SerializeField] private ChunkController[] _chunkPrefabs;
+
+    private ChunkController[] _chunkPrefabs;
 
     private readonly List<ChunkController> _activeChunks = new ();
     private ChunkController LastChunk => _activeChunks[_activeChunks.Count - 1];
 
     private int _lastChunkIndex = 0;
     private bool _enabled;
+
     private void Start()
     {
         int levelIndex = 1;
@@ -35,6 +37,14 @@ public class ObstacleGenerator : MonoBehaviour
         var parameters = ScriptableObjectDataBase.Get<SOLevelParameters>("Level" + levelIndex);
         _translationSpeed = parameters.Speed;
 
+        List<GameObject> chunkList = parameters.ChunkPrefabs;
+
+        _chunkPrefabs = new ChunkController[chunkList.Count];
+
+        for (int i = 0; i < chunkList.Count; i++)
+        {
+            _chunkPrefabs[i] = chunkList[i].GetComponent<ChunkController>();
+        }
         AddBaseChunks();
         GameEventService.OnGameState += HandleGameState;
         GameEventService.OnLevelParametersUpdated += HandleLevelParametersUpdated;

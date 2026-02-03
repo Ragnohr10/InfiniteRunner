@@ -23,6 +23,9 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 943a9e906f9ca764d9e2c571b56fd787, type: 2}
   - {fileID: 2100000, guid: 5bcaa322998c5d4458a4718ab3e31c2b, type: 2}
   - {fileID: 2100000, guid: 5ffab2eead3401449a73d9b486de8d52, type: 2}
+  _chunkPrefabs:
+  - {fileID: 4361379139649009408, guid: 4c0227cdc170d584e83c34ad367b4127, type: 3}
+  - {fileID: 4361379139649009408, guid: afa99c2e66e2f9b41a634f7e1b39a400, type: 3}
   _cristalTemplate: {fileID: 11400000, guid: 55f24386d6eede54fa5bb3a778e7e450, type: 2}
   _cristalSpawnChance: 40
   _heartTemplate: {fileID: 11400000, guid: c4e72c7f47037814eb2009d93227790c, type: 2}

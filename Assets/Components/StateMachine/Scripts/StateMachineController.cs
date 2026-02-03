@@ -10,40 +10,20 @@ namespace Components.StateMachine
 
         private void Start()
         {
-            int levelIndex = 1;
-            bool isInfiniteMode = false;
-            if(SaveService.TryLoad(out SaveData saveData))
+            if (SaveService.TryLoad(out SaveData saveData))
             {
-                if (saveData.isInfiniteMode)
-                {
-                    saveData.isInfiniteMode = false;
-                    // C'est cette ligne qui manquait :
-                    SaveService.Save(saveData);
-
-                    Debug.Log("Mode infini désactivé dans la sauvegarde au lancement de la partie.");
-                }
-                levelIndex = saveData.LevelIndex;
-                isInfiniteMode = saveData.isInfiniteMode;
+                saveData.LevelIndex = 1;
+                saveData.isInfiniteMode = false;
+                SaveService.Save(saveData);
             }
 
-            SOLevelParameters parameters;
-            if (isInfiniteMode)
-            {
-                parameters = ScriptableObjectDataBase.Get<SOLevelParameters>("LevelInfinite");
-            }
-
-            else
-            {
-                parameters = ScriptableObjectDataBase.Get<SOLevelParameters>("Level" + levelIndex);
-            }
+            SOLevelParameters parameters = ScriptableObjectDataBase.Get<SOLevelParameters>("Level1");
 
             _stateMachine = new StateMachine();
             var initialState = new CountdownState(_stateMachine, parameters);
-
             _stateMachine.ChangeState(initialState);
         }
 
         public void Update() => _stateMachine.Update();
     }
 }
-

@@ -93,12 +93,11 @@ namespace Components.StateMachine
             if (!SaveService.TryLoad(out SaveData saveData))
             {
                 saveData = new SaveData();
-                saveData.LevelIndex = 1;
             }
 
             int nextLevel = saveData.LevelIndex + 1;
 
-            SOLevelParameters LevelParameters = ScriptableObjectDataBase.Get<SOLevelParameters>("Level" + saveData.LevelIndex);
+            SOLevelParameters LevelParameters = ScriptableObjectDataBase.Get<SOLevelParameters>("Level" + nextLevel);
 
             if (LevelParameters != null)
             {
